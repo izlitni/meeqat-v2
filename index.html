@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeqat</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Premium Fonts for New Concept -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hidden Adhan Element -->
+    <audio id="adhan-audio" src="adhan.mp3" preload="auto"></audio>
+
+    <div class="dashboard-wrapper">
+        
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="branding">
+                <i class="fas fa-moon brand-icon"></i>
+                <span>Meeqat</span>
+            </div>
+            
+            <div class="search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="city-input" placeholder="Search a new city..." autocomplete="off">
+                <button id="search-btn" class="hidden-btn"></button> <!-- Keep for enter key handling -->
+            </div>
+
+            <div class="controls">
+                <button id="format-toggle" class="glass-btn small-btn">24h Format</button>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard Content Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Column: Location, Time & Next Prayer -->
+            <div class="grid-col main-col">
+                
+                <div class="location-header glass-panel pulse-subtle">
+                    <div class="loc-details">
+                        <i class="fas fa-map-marker-alt glow-icon"></i>
+                        <h2 id="location-name">City, Country</h2>
+                    </div>
+                    <div class="weather-compact">
+                        <i class="fas fa-cloud-sun" id="weather-icon"></i>
+                        <span id="temperature">--°</span>
+                        <span id="condition">Loading Weather</span>
+                    </div>
+                </div>
+
+                <div class="time-hero">
+                    <h1 id="clock">00:00:00</h1>
+                    <div class="dates-container">
+                        <div class="date-gregorian">
+                            <span id="date-day">--</span>, <span id="date-display">Loading date...</span>
+                        </div>
+                        <div class="date-hijri" id="hijri-date">
+                            Loading Hijri...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centerpiece: Next Prayer Countdown -->
+                <div class="next-prayer-card glass-panel premium-glow">
+                    <div class="card-header">
+                        <span class="label tracking-widest text-accent">Next Prayer</span>
+                    </div>
+                    
+                    <div class="countdown-display">
+                        <div class="prayer-info">
+                            <h2 id="next-prayer-name">--</h2>
+                            <p class="arabic-name" id="next-prayer-arabic">--</p>
+                        </div>
+                        <div class="timer">
+                            <h3 id="next-prayer-countdown">calculating...</h3>
+                            <span class="timer-label">Remaining</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Adhan Player (Usually Hidden) -->
+                    <div id="adhan-controls" class="adhan-player hidden">
+                        <div class="player-info">
+                            <i class="fas fa-volume-up pulse-icon"></i>
+                            <span>Adhan is playing</span>
+                        </div>
+                        <button id="stop-adhan-btn" class="solid-btn">Stop</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Daily Schedule -->
+            <div class="grid-col side-col">
+                <div class="schedule-panel glass-panel h-full">
+                    <div class="panel-heading">
+                        <h3>Daily Schedule</h3>
+                        <p class="subtitle">Prayer Times</p>
+                    </div>
+
+                    <div class="prayer-list" id="prayer-grid">
+                        <!-- Loaded via JS -->
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Global Error Overlay -->
+        <div class="error-overlay hidden" id="error-message">
+            <div class="error-box glass-panel">
+                <i class="fas fa-exclamation-circle error-icon"></i>
+                <h3>Location Not Found</h3>
+                <p>We couldn't locate that city. Please try another search.</p>
+                <button class="solid-btn w-full mt-4" onclick="document.getElementById('error-message').classList.add('hidden')">Dismiss</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="stars"></div>
+        
+        <!-- Hanging Lantern -->
+        <div class="lantern-container">
+            <div class="lantern-chain"></div>
+            <div class="lantern">
+                <div class="lantern-top"></div>
+                <div class="lantern-body">
+                    <div class="lantern-glass"></div>
+                    <div class="lantern-flame"></div>
+                </div>
+                <div class="lantern-bottom"></div>
+            </div>
+            <div class="lantern-glow"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
